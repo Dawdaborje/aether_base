@@ -1,45 +1,71 @@
-# Aether Base
+<p align="center">
+  <img src="./assets/base.svg" alt="Aether Base" width="96">
+</p>
 
-Always-installed foundation workspace for Aether. Kernel facets own identity, tenancy, and RBAC; this workspace owns the business primitives that CRM, ERP, HRMS, and similar domains link to instead of reinventing.
+<h1 align="center">Aether Base</h1>
 
-## Features
+<p align="center">
+  <strong>The shared business foundation every Aether suite builds on: money, places, parties, companies, calendars, numbers and units.</strong><br>
+  9 plugins on the Aether platform. Always installed, so no other suite has to reinvent them.
+</p>
 
-- Currencies with a single base and dated FX rates
-- ISO countries (and regions) tied to a usual currency
-- Parties as shared people/org identity (contacts, addresses, banks, tags, merge)
-- Companies as legal entities wrapping a party plus fiscal year / default
-- Holiday calendars with time-based assignment and working-day math
-- Document number sequences (per-period counters, optional gapless audit)
-- Units of measure grouped by dimension with conversion and per-unit rounding
+---
 
-## Plugins
+## Why teams choose it
 
-| Name | Purpose | Depends on | Design |
+| | |
+|---|---|
+| **One identity for everyone you deal with** | Customers, suppliers, banks and contacts are all one `party` record with addresses, bank accounts and tags. Duplicates can be merged. |
+| **Money that stays consistent** | One base currency and dated exchange rates, so every suite converts the same way. |
+| **Numbers without gaps** | Document numbers with prefixes, per-period counters and an optional gapless audit. |
+| **Working days that are right** | Holiday calendars and weekly days off, assigned over time to companies, branches and people. |
+| **Units that convert** | Units grouped by what they measure, with a factor to a reference unit and per-unit rounding. |
+| **Modular** | Each plugin has its own data and design doc. Domain suites (CRM, ERP, HRMS, accounting) link to these instead of keeping their own catalogs. |
+
+## What it covers
+
+**Money and places**
+Currencies with a single base and dated FX rates. ISO 3166-1 countries with phone prefixes, usual currencies and regions.
+
+**People and organisations**
+Parties as the shared identity for people and organisations: contacts, addresses, banks, tags and duplicate merge. Companies are legal entities that wrap a party and add currency and fiscal year, with one default. A party may optionally link to a login user.
+
+**Time and numbering**
+Holiday calendars, weekends, dated assignments and working-day math. Document number sequences with prefixes, resets and a gap audit.
+
+**Units and look**
+Units of measure grouped by dimension with conversion. Shared page components (form bar, empty state, link fields) and a calm neutral theme.
+
+Login accounts and access rights stay in the kernel. This workspace owns only the business primitives.
+
+## The plugins (9)
+
+| Plugin | What it does | Depends on | Design |
 |---|---|---|---|
-| `base_ui` | Shared page components (form bar, empty state, link fields, …) | — | [docs](./base_ui/docs/design.md) |
-| `currency` | Currencies and exchange rates against one base | `base_ui` | [docs](./currency/docs/design.md) |
-| `country` | Countries (ISO 3166-1), phone prefixes, regions | `currency`, `base_ui` | [docs](./country/docs/design.md) |
-| `party` | People and organizations: contacts, addresses, banks, tags, duplicates | `currency`, `country`, `base_ui` | [docs](./party/docs/design.md) |
-| `company` | Legal entities: party link, currency, fiscal year, default | `party`, `currency`, `base_ui` | [docs](./company/docs/design.md) |
-| `calendar` | Holiday calendars, weekends, assignments, working days | `country`, `company`, `base_ui` | [docs](./calendar/docs/design.md) |
-| `number_sequence` | Document numbers with prefixes, resets, gapless audit | `base_ui` | [docs](./number_sequence/docs/design.md) |
-| `uom` | Units by measure group, factor to reference, conversion | `base_ui` | [docs](./uom/docs/design.md) |
+| [`base_ui`](./base_ui) | Shared page components for lists, forms, link fields and related panels | none | [design](./base_ui/docs/design.md) |
+| [`currency`](./currency) | Currencies and exchange rates against one base | `base_ui` | [design](./currency/docs/design.md) |
+| [`country`](./country) | Countries, phone prefixes, usual currencies and regions | `currency`, `base_ui` | [design](./country/docs/design.md) |
+| [`party`](./party) | People and organisations: contacts, addresses, banks, tags, duplicates | `currency`, `country`, `base_ui` | [design](./party/docs/design.md) |
+| [`company`](./company) | Legal entities: party link, currency, fiscal year, default | `party`, `currency`, `base_ui` | [design](./company/docs/design.md) |
+| [`calendar`](./calendar) | Holiday calendars, weekends, assignments, working days | `country`, `company`, `base_ui` | [design](./calendar/docs/design.md) |
+| [`number_sequence`](./number_sequence) | Document numbers with prefixes, resets, gapless audit | `base_ui` | [design](./number_sequence/docs/design.md) |
+| [`uom`](./uom) | Units by measure group, factor to reference, conversion | `base_ui` | [design](./uom/docs/design.md) |
+| [`theme_neutral`](./theme_neutral) | A calm neutral look: soft surfaces, one restrained indigo | n/a | n/a |
 
-Declared in `workspace.toml` under `[workspace.plugins]`.
+## Relation to CRM, ERP and HRMS
 
-## Suggested load / install order
+These plugins are foundation only. Domain workspaces (CRM pipelines, accounting, leave and payroll, inventory) depend on them and must not duplicate those catalogs.
 
-Plugins that link to another plugin’s model must load after it (`--sync-models` needs the target already in the catalog):
+## Getting started
 
-1. `base_ui`
-2. `currency`
-3. `country`
-4. `party`
-5. `company`
-6. `calendar`
-7. `number_sequence` and `uom` (any time after `base_ui`)
+Plugins that link to another plugin's model must load after it, because `--sync-models` needs the target already in the catalog.
 
-Example from the Aether repo:
+```text
+base_ui → currency → country → party → company → calendar
+number_sequence and uom: any time after base_ui
+```
+
+Example from the Aether repository:
 
 ```sh
 B=../plugins/base
@@ -58,6 +84,13 @@ aether --command country.seed  --org acme
 aether --command uom.seed      --org acme
 ```
 
-## Relation to CRM / ERP / HRMS
+The members of the workspace are declared in [`workspace.toml`](./workspace.toml).
 
-These plugins are foundation only: shared currency, geography, party identity, legal entity, calendars, numbering, and units. Domain workspaces (CRM pipelines, accounting, leave/payroll, inventory) depend on them and must not duplicate those catalogs. Login accounts and RBAC stay in the kernel; a party may optionally link to a user.
+## Documentation
+
+- **Design:** each plugin keeps its design next to its code, in `<plugin>/docs/design.md`.
+- **Changes:** see [`CHANGELOG.md`](./CHANGELOG.md).
+
+## Status
+
+Version 0.2.0. Licensed under the Business Source License 1.1, see [`LICENSE`](./LICENSE).
