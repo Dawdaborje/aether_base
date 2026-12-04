@@ -370,3 +370,51 @@ fn complete_company_setup(input) {
     update_company(changes);
     db::update("company", c.id, #{ setup_done: true })
 }
+
+// ---- who may work in which company
+//
+// A member with no rows here may work in every company; once given any, only in those. The shell's
+// company switcher offers a member only the companies they are given.
+
+private fn members_list() {
+    let answer = org::members();
+    let rows = if type_of(answer) == "map" && answer.data != () { answer.data } else { answer };
+    if type_of(rows) != "array" { [] } else { rows }
+}
+
+// The picker's rows: the organization's active members.
+fn list_company_members(input) {
+    let out = [];
+    for m in members_list() {
+        out.push(#{ id: m.id, name: m.display_name, display_name: m.display_name });
+    }
+    out
+}
+
+fn list_company_users(input) {
+    let input = or_empty(input);
+    let filter = #{};
+    if !blank(input.company) { filter.company = input.company; }
+    if !blank(input.user) { filter.user = input.user; }
+    db::find("company_user", #{ filter: filter, limit: 500, order: "user_name" })
+}
+
+fn assign_company_user(input) {
+    if !admin_here() { fail("only an administrator can give access to a company"); }
+    if blank(input.user) { fail("choose a member"); }
+    let c = must_get(input.company);
+    if c.is_active != true { fail("this company is archived"); }
+    let who = ();
+    for m in members_list() { if m.id == input.user { who = m; } }
+    if who == () { fail("that person is not a member of this organization"); }
+    if db::find("company_user", #{ filter: #{ user: input.user, company: c.id }, limit: 1 }).len() > 0 {
+        fail(who.display_name + " already has access to " + c.name);
+    }
+    db::create("company_user", #{ user: input.user, user_name: who.display_name, company: c.id })
+}
+
+fn remove_company_user(input) {
+    if !admin_here() { fail("only an administrator can remove access to a company"); }
+    if blank(input.id) { fail("an id is required"); }
+    db::delete("company_user", input.id)
+}

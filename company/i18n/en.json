@@ -26,5 +26,13 @@
   "saved": "Saved",
   "tax_or_registration_number": "Tax or registration number",
   "use_new_to_add": "Use New to add one.",
-  "country": "Country"
+  "country": "Country",
+  "company_access": "Company access",
+  "user": "Member",
+  "give_access": "Give access",
+  "access_given": "Access given",
+  "remove_access": "Remove access",
+  "remove_this_access": "Remove this person's access to the company?",
+  "no_company_access_yet": "Nobody is limited yet",
+  "company_access_hint": "A member with no company access can work in every company. Once given any, they can switch only between those."
 }

@@ -6,6 +6,7 @@
 	"font_sans": "\"Noto Sans Variable\", \"Segoe UI\", system-ui, sans-serif",
 	"font_mono": "ui-monospace, \"SFMono-Regular\", \"JetBrains Mono\", Menlo, monospace",
 	"density": "comfortable",
+	"field": { "style": "outline" },
 	"layout": "default",
 	"light": {
 		"background": "oklch(0.985 0.002 260)",

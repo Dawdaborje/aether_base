@@ -1,0 +1,13 @@
+<page route="/base/company-access" title="%company_access%" model="company_user" icon="users">
+  <view type="list" model="company_user" source="list_company_users" create="/base/company-access/new" create_label="%give_access%">
+    <search fields="user_name"/>
+    <columns>
+      <column field="user_name" label="%user%"/>
+      <column field="company" label="%company%"/>
+    </columns>
+    <actions>
+      <action name="remove" label="%remove_access%" function="remove_company_user" confirm="%remove_this_access%" danger="true"/>
+    </actions>
+    <use component="base_ui.empty_state" title="%no_company_access_yet%" description="%company_access_hint%"/>
+  </view>
+</page>

@@ -12,8 +12,8 @@ organization are possible; scoping other plugins' data by company is a separate 
 """
 authors = [{ name = "Aether", email = "hello@aether.local" }]
 dependencies = ["party", "currency", "country", "base_ui"]
-capabilities = ["db::query", "db::mutate", "db::transaction", "plugins::call"]
-access_models = [{ name = "company", permissions = ["read", "write"] }]
+capabilities = ["db::query", "db::mutate", "db::transaction", "plugins::call", "org::members"]
+access_models = [{ name = "company", permissions = ["read", "write"] }, { name = "company_user", permissions = ["read", "write"] }]
 is_builtin = true
 script = "main.rhai"
 

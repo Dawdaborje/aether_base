@@ -1,0 +1,43 @@
+{
+  "model_id": "mdl_cg2mbvnfyjj57daujrd4",
+  "name": "company_user",
+  "label": "%company_access%",
+  "plural_label": "%company_access%",
+  "icon": "users",
+  "title_field": "user_name",
+  "fields": [
+    {
+      "id": "fld_bzjxdfwaxsjp266oqix2",
+      "name": "user",
+      "label": "%user%",
+      "type": "string",
+      "required": true,
+      "max_length": 80,
+      "index": "plain",
+      "help": "The member's account id."
+    },
+    {
+      "id": "fld_7lrvunpew2k4t7n2ux7n",
+      "name": "user_name",
+      "label": "%user%",
+      "type": "string",
+      "max_length": 200,
+      "help": "The member's name when they were given access, for lists."
+    },
+    {
+      "id": "fld_y4ncavfk3c2kqbku3uzf",
+      "name": "company",
+      "label": "%company%",
+      "type": "link",
+      "required": true,
+      "index": "plain",
+      "target": "company.company",
+      "target_id": "mdl_d7q6tyyshp",
+      "help": "A company this member may work in. A member with no company access can work in every company."
+    }
+  ],
+  "view": {
+    "list": ["user_name", "company"],
+    "sort": [{ "field": "user_name", "dir": null }]
+  }
+}
