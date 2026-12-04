@@ -12,7 +12,7 @@ general one. Other plugins (leave, attendance, payroll) ask which calendar appli
 are. Install/upgrade seeds a standard weekend calendar and common public holidays for several countries.
 Written in Rust.
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 dependencies = ["country", "company", "base_ui"]
 capabilities = ["db::query", "db::mutate", "plugins::call"]
 access_models = [

@@ -10,7 +10,7 @@ bank accounts live in its party record (a link to the `party` plugin); the compa
 rather than to any party: its currency, its fiscal year and which one is the default. Several companies in one
 organization are possible; scoping other plugins' data by company is a separate matter. Written in Rhai.
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 dependencies = ["party", "currency", "country", "base_ui"]
 capabilities = ["db::query", "db::mutate", "db::transaction", "plugins::call", "org::members"]
 access_models = [{ name = "company", permissions = ["read", "write"] }, { name = "company_user", permissions = ["read", "write"] }]

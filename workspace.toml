@@ -10,7 +10,7 @@ ERP/CRM/HRMS/LMS depend on.
 
 Load order matters (a plugin must be loaded after the ones it links to): currency, country, party, company, calendar, number_sequence (no dependencies; load it any time).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 website = "https://github.com/Dawdaborje"
 categories = ["base"]
 group_label = "Base"

@@ -9,7 +9,7 @@ The list of countries addresses, taxes and shipping refer to, with each country'
 the `currency` plugin). Install/upgrade runs `seed` automatically (54 African countries and the main
 economies elsewhere); you can also run `aether --command country.seed --org <organization>`. Written in Rhai.
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 dependencies = ["currency", "base_ui"]
 capabilities = ["db::query", "db::mutate", "db::transaction", "plugins::call", "settings::get"]
 access_models = [

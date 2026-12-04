@@ -9,7 +9,7 @@ Numbers for invoices, employees, journals and anything else that needs one. A pr
 document, a counter can start again each year or month, and a gapless sequence records every number it hands out so a
 missing one can be found and explained. Other plugins call `next_number`. Written in Rhai.
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 dependencies = ["base_ui"]
 capabilities = ["db::query", "db::mutate"]
 access_models = [

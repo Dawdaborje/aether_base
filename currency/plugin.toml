@@ -9,7 +9,7 @@ Currencies with their rates against one base currency, and conversion between an
 given date. Install/upgrade seeds ~65 currencies in common use (USD as base). Written in Rhai:
 the plugin is the single file `main.rhai`.
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 dependencies = ["base_ui"]
 capabilities = ["db::query", "db::mutate", "db::transaction", "events::emit"]
 access_models = [

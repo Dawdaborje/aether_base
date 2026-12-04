@@ -10,7 +10,7 @@ Save stays the form's own button). List helpers: `empty_state`, `active_filter`.
 `contact_group`, `currency_link`, `party_link`, `company_link`, `date_range`. Panels: `related_list`
 (a titled group around a child list). Components only: no code, no models, no pages.
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Dawda Börje Kujabi", email = "dawdaborjekujabi@gmail.com" }]
 dependencies = []
 capabilities = []
 is_builtin = true
